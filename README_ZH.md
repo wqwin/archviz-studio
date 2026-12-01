@@ -10,7 +10,7 @@
 
 <p>
   <a href="README.md"><img src="https://img.shields.io/badge/Docs-English-blue?style=flat-square" alt="English" /></a>
-  <img src="https://img.shields.io/badge/Antigravity-Plugin%20v1.2.0-111827?style=flat-square" alt="Antigravity Plugin" />
+  <img src="https://img.shields.io/badge/Antigravity-Plugin%20v1.3.0-111827?style=flat-square" alt="Antigravity Plugin" />
   <img src="https://img.shields.io/badge/平台-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows" />
   <img src="https://img.shields.io/badge/高清输出-支持%202K%20%2F%204K-D97706?style=flat-square" alt="2K/4K" />
   <img src="https://img.shields.io/badge/Blender%20素材库-18%20套PBR%20%2B%204%20套灯光-EA7600?style=flat-square" alt="Blender PBR Library" />
@@ -35,6 +35,9 @@
 - **基于 Google Flow (`gflow-cli`) 的锁形出图与 2K/4K 扩图**：调用 Nano Banana 2.1 `i2i` 垫图渲染，自动配置好防卡顿排队锁与项目复用。
 - **内置 19 MB《知末风自建素材库》+ Blender 5.x 避坑手册**：18 套建筑 PBR 材质 + 4 套建筑灯光预设 + 5 个 IES + 树影 Gobo，并内置 `AgX` 与 `Khronos PBR Neutral` 色彩保真指南、低采样草图迭代流及 8GB 显卡防爆显存规范。
 - **实用室内设计避坑红线（`archviz-design-guardrails`）**：覆盖空间人体工学尺寸、嵌入式家电预留、亮光砖+无主灯防眩避雷、厨卫台盆场景区分与去家务化设计，并在你追问时清晰讲透每一条设计背后的生活与工程原因。
+- **空间过道自动校验 + 施工级采购清单（`archviz-bom-clearance`，v1.3.0 新增）**：自动读取 Blender 场景包围盒检查主通道净宽（`≥ 60 cm`）与层高，并一键导出带 **1688 / 淘宝 / 京东 / PolyHaven** 采购栏位的 `bom_schedule.csv` 与 `bom_report.md`。
+- **真矢量 CAD `.dxf` + PNG 双输出施工图（`archviz-cad-drawings`，v1.3.0 新增）**：基于 `ezdxf` 一键生成水电、地面铺贴、吊顶、立面 4 套标准 R2018 图层 `.dxf` 矢量施工图（带连续尺寸标注链与 `audit()` 零报错校验）及配套 PNG 审图件。
+- **多通道控图（Clay / Depth / LineArt）+ 3DGS 漫游交付（`export_control_passes.py`，v1.3.0 新增）**：从 Blender 后台无损导出相机锁定的白模 AO、深度图与线稿图，用于极高锁形率 `i2i`/ControlNet 渲染，并支持 PlanarGS / SuperSplat 网页端 3D 漫游交付。
 - **可选打通 AutoCAD / SketchUp / Blender**：按需一键挂载三大专业软件 MCP（自动隔离端口避免冲突）。
 
 ---
@@ -84,7 +87,7 @@
 git clone https://github.com/wqwin/archviz-studio.git "$env:USERPROFILE\.gemini\config\plugins\archviz-studio"
 ```
 
-*(或使用离线压缩包：将 `archviz-studio-v1.2.0.zip` 解压到 `C:\Users\<你的用户名>\.gemini\config\plugins\`，确保路径为 `...\plugins\archviz-studio\plugin.json`。)*
+*(或使用离线压缩包：将 `archviz-studio-v1.3.0.zip` 解压到 `C:\Users\<你的用户名>\.gemini\config\plugins\`，确保路径为 `...\plugins\archviz-studio\plugin.json`。)*
 
 ### 第二步：让 AI 自动装完所有底层工具
 打开 **Antigravity**（在 `Customizations → Installed → Plugins` 里就能看到 **Archviz Studio**），直接发一句话：

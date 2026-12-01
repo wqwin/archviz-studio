@@ -10,7 +10,7 @@
 
 <p>
   <a href="README_ZH.md"><img src="https://img.shields.io/badge/文档-简体中文-blue?style=flat-square" alt="简体中文" /></a>
-  <img src="https://img.shields.io/badge/Antigravity-Plugin%20v1.2.0-111827?style=flat-square" alt="Antigravity Plugin" />
+  <img src="https://img.shields.io/badge/Antigravity-Plugin%20v1.3.0-111827?style=flat-square" alt="Antigravity Plugin" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows" />
   <img src="https://img.shields.io/badge/Output-2K%20%2F%204K%20Ready-D97706?style=flat-square" alt="2K/4K" />
   <img src="https://img.shields.io/badge/Blender%20Library-18%20PBR%20%2B%204%20Lights-EA7600?style=flat-square" alt="Blender PBR Library" />
@@ -35,6 +35,9 @@ Most AI rendering tools look great at a glance — **until your client zooms in 
 - **Layout-Locked Google Flow Rendering (`gflow-cli`)** — Drives Nano Banana 2.1 `i2i` + 2K/4K upscaling via MCP & CLI directly from your own Google Flow account.
 - **Bundled Znzmo 18 PBR Material & 4 Architectural Lighting Library + Blender 5.x Craft Guardrails** — 19 MB ready-to-use Blender 5.x Asset Browser library (Travertine, Calacatta Viola Marble, Burl Wood, Bouclé, Microcement, Reeded Glass, 5 ANSI IES profiles, and dappled tree Gobos), plus `AgX` vs `Khronos PBR Neutral` color management, draft-first diff iteration (`960×540 / 32 samples`), and 8 GB GPU VRAM/motion-blur playbooks.
 - **Practical Interior Design & Ergonomic Guardrails (`archviz-design-guardrails`)** — Prevents "render-only" traps (glossy tiles + spotlight glare, blocked appliance clearances, desk-drawer knee collisions, kitchen vs. bathroom basin mix-ups, low-headroom ceiling bloat) and explains the real-world *why* behind every design choice.
+- **Automated Spatial Clearance & Contractor BoM/QTO (`archviz-bom-clearance`, v1.3.0)** — Inspects Blender scenes to audit hero furniture circulation clearances (`>= 60 cm`) and ceiling heights, and exports contractor-ready `bom_schedule.csv` + `bom_report.md` with 1688/Taobao/JD/PolyHaven sourcing columns.
+- **Vector R2018 DXF + PNG Construction Drawings (`archviz-cad-drawings`, v1.3.0)** — Compiles MEP, flooring/tiling, reflected ceiling, and wall elevation sheets into audited R2018 `.dxf` CAD files (standard `A-WALL`/`E-LITE`/`E-POWR`/`A-ANNO-DIMS` layers & continuous dimension chains) alongside PNG previews.
+- **Multi-Channel Control Passes & 3DGS Walkthroughs (`export_control_passes.py`, v1.3.0)** — Exports camera-locked **Clay/AO**, **Normalized Depth**, and **LineArt** passes for strict geometry lock in `i2i`/ControlNet pipelines, plus PlanarGS / SuperSplat 3DGS client walkthrough workflows.
 - **Optional Full CAD → 3D → AI Bridge** — One-click bootstrap for AutoCAD MCP, SketchUp MCP (port `9876`), and Blender MCP (port `9877`).
 
 ---
@@ -80,12 +83,17 @@ archviz-studio/
 │   └── AGENTS.md                      # Always-on Mandatory Self-QA Gate (CAD veto + 1:1 crop audit)
 ├── skills/
 │   ├── archviz-bootstrap/SKILL.md          # One-click new-machine installer & troubleshooting runbook
-│   ├── archviz-gflow/SKILL.md              # Pre-Render Inventory, --look presets, i2i, 2K/4K upscale & QA
+│   ├── archviz-gflow/SKILL.md              # Pre-Render Inventory, --look presets, i2i, 2K/4K upscale, control passes & QA
 │   ├── archviz-blender-craft/SKILL.md      # Blender 5.x color/VRAM guardrails & PBR material craft
-│   └── archviz-design-guardrails/SKILL.md  # Interior ergonomics, MEP clearances & low-maintenance rationales
+│   ├── archviz-design-guardrails/SKILL.md  # Interior ergonomics, MEP clearances & low-maintenance rationales
+│   ├── archviz-bom-clearance/SKILL.md      # Spatial clearance audit & contractor BoM/QTO export (v1.3.0)
+│   └── archviz-cad-drawings/SKILL.md       # Audited R2018 DXF + PNG construction drawings (v1.3.0)
 ├── scripts/
 │   ├── setup_archviz_env.ps1          # Automated Windows dependency & library installer
-│   └── register_blender_asset_lib.py  # Headless Blender Asset Browser registration
+│   ├── register_blender_asset_lib.py  # Headless Blender Asset Browser registration
+│   ├── bom_and_clearance.py           # Blender clearance checker & BoM/QTO exporter (v1.3.0)
+│   ├── generate_cad_drawings.py       # ezdxf R2018 DXF + PNG dual-output generator (v1.3.0)
+│   └── export_control_passes.py       # Blender Clay/AO, Depth & LineArt pass exporter (v1.3.0)
 └── assets/
     ├── logo.png                       # Transparent square plugin icon
     └── MyBlenderLibrary/              # 18 PBR materials, 4 lighting rigs, 5 IES, tree Gobo, book covers
