@@ -50,3 +50,24 @@ Before delivering any render (`>= 1920px` wide):
 2. **1:1 Native-Pixel Macro Crop Audit**: Slice 4–6 native 100% resolution crops (sofa/pillows, tabletop/props, lounge chair/floor/rug, TV wall/cabinetry, ceiling cove/blinds) and inspect EVERY crop via `read_file`.
 3. **Adversarial Scoring**: Score all 9 dimensions (1–10). Any score `< 8/10` triggers autonomous rework & re-verification before final handoff.
 4. Deliver with clickable `file:///` links and a concise **Self-QA Log**.
+
+## Multi-Channel Control Passes & 3DGS Walkthrough Delivery
+
+### Multi-Channel Control Passes (`scripts/export_control_passes.py`)
+When driving `i2i` or ControlNet pipelines from a Blender `.blend` scene, export camera-locked **Clay AO + Depth + LineArt** passes so architectural geometry, openings, and furniture silhouettes stay 100% locked without modifying the source `.blend` file:
+
+```powershell
+blender --background --factory-startup --python scripts/export_control_passes.py -- `
+  --blend "<scene.blend>" --out-dir "<out_dir>" --width 960 --height 540 --samples 16
+```
+
+- **`pass_clay_ao.png`**: Raytraced Ambient Occlusion pass capturing pure contact shadows and spatial form without material/lighting bias.
+- **`pass_depth.png`**: Normalized, inverted Z-depth (`near = white`, `far = black`) for ControlNet Depth / spatial layering.
+- **`pass_lineart.png`**: Freestyle architectural silhouette, border, and crease edges (`135°` threshold) composited over pure white for crisp structural edge lock.
+
+### 3DGS Walkthrough Delivery (PlanarGS / SuperSplat)
+For interactive client walkthroughs beyond static 2D renders:
+1. **Capture / Reconstruct**: Export multi-view calibrated frames from the locked Blender camera rig (or site video/photos) and reconstruct with **PlanarGS** (planar-regularized 3D Gaussian Splatting for crisp architectural walls, floors, and ceilings without floaters).
+2. **Clean & Compress**: Load the `.ply` splat into **SuperSplat** (`supersplat.dev`) to crop stray exterior splats, align the ground plane, and export a compressed `.splat` / `.compressed.ply` bundle.
+3. **Deliver**: Share the SuperSplat viewer link or self-hosted WebGL bundle alongside the hero 2K/4K `gflow-cli` stills for real-time 6DoF client review.
+
