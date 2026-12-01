@@ -134,6 +134,21 @@ After that, every `i2i` render, style switch, and 2K/4K upscale runs **100% unat
 
 ---
 
+## 🧩 How to Trigger & Use Each Feature
+
+In **Antigravity**, every skill activates automatically when you describe what you want in natural language — or you can run the bundled scripts directly from PowerShell:
+
+| Feature / Skill | How to Trigger in Antigravity (Example Prompt) | Direct CLI / Script (Optional) | Output |
+| :--- | :--- | :--- | :--- |
+| **Layout-Locked `gflow` Render** (`archviz-gflow`) | *"Render this clay model with `--look bluehour`, keep 100% of furniture, upscale to 2K, and run 1:1 Self-QA."* | `gflow generate ...` (via `archviz-gflow` MCP) | 2K/4K PNG + 1:1 macro QA crops |
+| **Interior Design & Ergonomic Audit** (`archviz-design-guardrails`) | *"Audit this living room/kitchen layout for ergonomics, lighting glare, appliance clearances, and low-maintenance pitfalls — explain why."* | Automatic whenever planning layouts or cabinetry | Ergonomic & MEP audit + plain-language rationales |
+| **Spatial Clearance & Contractor BoM** (`archviz-bom-clearance`) | *"Run a spatial clearance check and export a contractor BoM/QTO schedule from `scene.blend`."* | `blender -b --factory-startup --python scripts/bom_and_clearance.py -- --blend scene.blend --out-dir out/` | `clearance_report.json`, `bom_schedule.csv`, `bom_report.md` |
+| **Vector R2018 DXF + PNG Drawings** (`archviz-cad-drawings`) | *"Generate MEP, tiling, reflected ceiling, and elevation CAD drawings (`.dxf` + PNG) for a `4150×5000×2800` living room."* | `uv run --with ezdxf --with matplotlib python scripts/generate_cad_drawings.py --out-dir out/ --width 4150 --depth 5000 --height 2800` | 4 audited R2018 `.dxf` files + 4 PNG previews |
+| **Multi-Channel Control Passes** (`export_control_passes.py`) | *"Export camera-locked Clay/AO, Depth, and LineArt passes from `scene.blend` before running i2i restyling."* | `blender -b --factory-startup --python scripts/export_control_passes.py -- --blend scene.blend --out-dir passes/` | `pass_clay_ao.png`, `pass_depth.png`, `pass_lineart.png` |
+| **Blender 5.x PBR & Lighting Library** (`archviz-blender-craft`) | *"Swap the coffee table to Calacatta Viola marble (`02 宝格丽紫奢石`) and sofa to bouclé (`10 羊羔绒`) in Blender."* | Registered automatically in Blender Asset Browser as `知末风自建素材库` | 18 PBR materials + 4 lighting rigs + 5 IES |
+
+---
+
 ## 💬 Starter Prompts
 
 Drop your latest white/clay model (`白模`) or 3D viewport screenshot into Antigravity and try:

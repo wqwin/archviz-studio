@@ -104,6 +104,21 @@ AI 会自动运行内置脚本，帮你装好 `uv`、`gflow-cli`、部署并注�
 
 ---
 
+## 🧩 全功能怎么触发与使用（一句话指令 + 命令行）
+
+在 **Antigravity** 里，你不需要记任何复杂命令——**直接用中文说出需求就会自动触发对应技能**；如果你想手动跑脚本，也可以直接用下面的命令行：
+
+| 功能模块（对应 Skill） | 在 Antigravity 里怎么一句话触发 | 手动命令行运行（可选） | 生成结果 |
+| :--- | :--- | :--- | :--- |
+| **白模/灰模锁形渲染与换光影**（`archviz-gflow`） | *“按这张白模图用 `--look bluehour` 出 2K 蓝调时刻效果图，100% 保留家具并做 1:1 像素质检。”* | 通过 `archviz-gflow` MCP 自动调用 `gflow` | 2K/4K 效果图 + 1:1 微距质检图 |
+| **室内人体工学与避坑体检**（`archviz-design-guardrails`） | *“帮我按人体工学、防眩光、嵌入式家电预留和去家务化原则审查这套户型/柜体，并告诉我原因。”* | 规划布局、水电、定制柜时自动激活 | 避坑清单 + 通俗原理解释 |
+| **空间碰撞校验 + 施工采购清单 BoM**（`archviz-bom-clearance`） | *“帮我检测 `客厅.blend` 的家具过道净宽，并导出一份带 1688/淘宝参考的施工采购清单。”* | `blender -b --factory-startup --python scripts/bom_and_clearance.py -- --blend 场景.blend --out-dir out/` | `clearance_report.json`、`bom_schedule.csv`、`bom_report.md` |
+| **真矢量 CAD `.dxf` + PNG 施工图**（`archviz-cad-drawings`） | *“根据效果图，出一套 `4150×5000×2800` 客厅的水电、铺砖、吊顶、立面 `.dxf` 矢量施工图和 PNG 预览。”* | `uv run --with ezdxf --with matplotlib python scripts/generate_cad_drawings.py --out-dir out/ --width 4150 --depth 5000 --height 2800` | 4 套零报错 R2018 `.dxf` + 4 张 PNG 审图件 |
+| **多通道控图（白模/深度/线稿）**（`export_control_passes.py`） | *“先从 `客厅.blend` 导出 Clay 白模、Depth 深度图和 LineArt 线稿图，再用来做锁形重绘。”* | `blender -b --factory-startup --python scripts/export_control_passes.py -- --blend 场景.blend --out-dir passes/` | `pass_clay_ao.png`、`pass_depth.png`、`pass_lineart.png` |
+| **Blender 自建材质灯光库调用**（`archviz-blender-craft`） | *“把客厅茶几换成素材库里的宝格丽紫奢石，沙发换成羊羔绒，切一套小山丘射灯渲染。”* | 已自动挂载进 Blender 资产浏览器 `知末风自建素材库` | 18 套 PBR 材质 + 4 套灯光 + 5 个 IES |
+
+---
+
 ## 💬 日常一句话出图模板
 
 直接把你的 **最新完整白模/灰模图** 拖进 Antigravity 对话框：
